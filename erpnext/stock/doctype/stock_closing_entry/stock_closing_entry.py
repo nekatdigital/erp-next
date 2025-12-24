@@ -31,6 +31,9 @@ class StockClosingEntry(Document):
 		to_date: DF.Date | None
 	# end: auto-generated types
 
+	def on_discard(self):
+		self.db_set("status", "Canceled")
+
 	def before_save(self):
 		self.set_status()
 
