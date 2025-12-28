@@ -3,10 +3,11 @@
 
 
 import frappe
-from frappe.tests import IntegrationTestCase
+
+from erpnext.tests.utils import ERPNextTestSuite
 
 
-class TestTransactionDeletionRecord(IntegrationTestCase):
+class TestTransactionDeletionRecord(ERPNextTestSuite):
 	def setUp(self):
 		create_company("Dunder Mifflin Paper Co")
 
@@ -51,7 +52,9 @@ class TestTransactionDeletionRecord(IntegrationTestCase):
 
 
 def create_company(company_name):
-	company = frappe.get_doc({"doctype": "Company", "company_name": company_name, "default_currency": "INR"})
+	company = frappe.get_doc(
+		{"doctype": "Company", "company_name": company_name, "default_currency": "INR", "country": "India"}
+	)
 	company.insert(ignore_if_duplicate=True)
 
 

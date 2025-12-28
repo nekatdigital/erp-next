@@ -1,7 +1,6 @@
 # Copyright (c) 2017, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import add_to_date, flt, getdate, now_datetime, nowdate
 
 from erpnext.controllers.item_variant import create_variant
@@ -25,9 +24,10 @@ from erpnext.stock.doctype.stock_reconciliation.test_stock_reconciliation import
 	create_stock_reconciliation,
 )
 from erpnext.stock.doctype.stock_reservation_entry.stock_reservation_entry import StockReservation
+from erpnext.tests.utils import ERPNextTestSuite
 
 
-class TestProductionPlan(IntegrationTestCase):
+class TestProductionPlan(ERPNextTestSuite):
 	def setUp(self):
 		for item in [
 			"Test Production Item 1",
@@ -549,7 +549,9 @@ class TestProductionPlan(IntegrationTestCase):
 			make_rm_stock_entry(sco.name)
 			scr = make_subcontracting_receipt(sco.name)
 			scr.submit()
-			scr_make_purchase_receipt(scr.name).submit()
+			doc = scr_make_purchase_receipt(scr.name)
+			doc.currency = "INR"
+			doc.submit()
 
 		fg_item = "Test Motherboard 1"
 		bom_tree_1 = {"Test Laptop 1": {fg_item: {"Test Motherboard Wires 1": {}}}}

@@ -5,7 +5,6 @@
 import copy
 
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, add_to_date, flt, now, nowtime, today
 
 from erpnext.accounts.doctype.account.test_account import create_account, get_inventory_account
@@ -21,11 +20,15 @@ from erpnext.stock.doctype.serial_and_batch_bundle.test_serial_and_batch_bundle 
 	get_serial_nos_from_bundle,
 )
 from erpnext.stock.serial_batch_bundle import SerialNoValuation
+from erpnext.tests.utils import ERPNextTestSuite
 
-EXTRA_TEST_RECORD_DEPENDENCIES = ["Currency Exchange"]
 
+class TestLandedCostVoucher(ERPNextTestSuite):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.load_test_records("Currency Exchange")
 
-class TestLandedCostVoucher(IntegrationTestCase):
 	def test_landed_cost_voucher(self):
 		frappe.db.set_single_value("Buying Settings", "allow_multiple_items", 1)
 
@@ -367,6 +370,7 @@ class TestLandedCostVoucher(IntegrationTestCase):
 					"doctype": "Serial No",
 					"item_code": item_code,
 					"serial_no": serial_no,
+					"company": self.companies[0].name,
 				}
 			).insert()
 
@@ -638,6 +642,7 @@ class TestLandedCostVoucher(IntegrationTestCase):
 						"doctype": "Serial No",
 						"item_code": sn_item,
 						"serial_no": sn,
+						"company": self.companies[0].name,
 					}
 				)
 				sn_doc.insert()
@@ -788,6 +793,7 @@ class TestLandedCostVoucher(IntegrationTestCase):
 						"doctype": "Serial No",
 						"item_code": sn_item,
 						"serial_no": sn,
+						"company": self.companies[0].name,
 					}
 				)
 				sn_doc.insert()
@@ -978,6 +984,7 @@ class TestLandedCostVoucher(IntegrationTestCase):
 						"doctype": "Serial No",
 						"item_code": sn_item,
 						"serial_no": sn,
+						"company": self.companies[0].name,
 					}
 				)
 				sn_doc.insert()
