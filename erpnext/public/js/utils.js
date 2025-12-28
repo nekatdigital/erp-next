@@ -1046,37 +1046,6 @@ erpnext.utils.map_current_doc = function (opts) {
 	}
 };
 
-frappe.form.link_formatters["Item"] = function (value, doc, df) {
-	return add_link_title(value, doc, df, "item_name");
-};
-
-frappe.form.link_formatters["Employee"] = function (value, doc, df) {
-	return add_link_title(value, doc, df, "employee_name");
-};
-
-frappe.form.link_formatters["Project"] = function (value, doc, df) {
-	return add_link_title(value, doc, df, "project_name");
-};
-
-/**
- * Add a title to a link value based on the provided document and field information.
- *
- * @param {string} value - The value to add a link title to.
- * @param {Object} doc - The document object.
- * @param {Object} df - The field object.
- * @param {string} title_field - The field name for the title.
- * @returns {string} - The link value with the added title.
- */
-function add_link_title(value, doc, df, title_field) {
-	if (doc && value && doc[title_field] && doc[title_field] !== value && doc[df.fieldname] === value) {
-		return value + ": " + doc[title_field];
-	} else if (!value && doc.doctype && doc[title_field]) {
-		return doc[title_field];
-	} else {
-		return value;
-	}
-}
-
 // add description on posting time
 $(document).on("app_ready", function () {
 	if (!frappe.datetime.is_timezone_same()) {
