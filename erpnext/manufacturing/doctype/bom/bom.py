@@ -3,7 +3,7 @@
 
 import functools
 import re
-from collections import deque
+from collections import defaultdict, deque
 from operator import itemgetter
 
 import frappe
@@ -16,6 +16,7 @@ from frappe.utils import cint, cstr, flt, get_link_to_form, parse_json, today
 from frappe.website.website_generator import WebsiteGenerator
 
 import erpnext
+from erpnext.projects.doctype.activity_cost.activity_cost import DuplicationError
 from erpnext.setup.utils import get_exchange_rate
 from erpnext.stock.doctype.item.item import get_item_details
 from erpnext.stock.get_item_details import ItemDetailsCtx, get_conversion_factor, get_price_list_rate
@@ -296,6 +297,19 @@ class BOM(WebsiteGenerator):
 		self.set_process_loss_qty()
 		self.validate_scrap_items()
 		self.set_default_uom()
+		self.validate_duplicate_item()
+
+	def validate_duplicate_item(self):
+		item_dict = defaultdict(list)
+		for row in self.items:
+			if row.operation in item_dict[row.item_code]:
+				frappe.throw(
+					_("Row #{0}: Duplicate entry in Item {1}").format(
+						frappe.bold(row.idx), frappe.bold(row.item_code)
+					),
+					DuplicationError,
+				)
+			item_dict[row.item_code].append(row.operation)
 
 	def set_default_uom(self):
 		if not self.get("items"):
